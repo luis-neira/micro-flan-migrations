@@ -1,0 +1,15 @@
+{
+  "name": "db-migrations",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "gm": "graphile-migrate"
+  },
+  "keywords": [],
+  "author": "Luis Neira",
+  "license": "ISC",
+  "devDependencies": {
+    "graphile-migrate": "^1.4.1"
+  }
+}
