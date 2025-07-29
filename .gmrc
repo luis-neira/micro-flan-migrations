@@ -16,7 +16,7 @@
    * RECOMMENDATION: use `DATABASE_URL` envvar instead.
    */
   // "connectionString": "postgres://appuser:apppassword@host:5432/appdb",
-  "connectionString": "postgres://dbowner:password@localhost/myapp",
+  "connectionString": "postgres://dbowner:password@db/myapp",
 
   /*
    * shadowConnectionString: like connectionString, but this is used for the
@@ -25,7 +25,7 @@
    * RECOMMENDATION: use `SHADOW_DATABASE_URL` envvar instead.
    */
   // "shadowConnectionString": "postgres://appuser:apppassword@host:5432/appdb_shadow",
-  "shadowConnectionString": "postgres://dbowner:password@localhost/myapp_shadow",
+  "shadowConnectionString": "postgres://dbowner:password@db/myapp_shadow",
 
   /*
    * rootConnectionString: like connectionString, but this is used for
@@ -34,7 +34,7 @@
    *
    * RECOMMENDATION: use `ROOT_DATABASE_URL` envvar instead.
    */
-  "rootConnectionString": "postgres://postgres:password@localhost/postgres",
+  "rootConnectionString": "postgres://postgres:password@db/postgres",
 
   /*
    * pgSettings: key-value settings to be automatically loaded into PostgreSQL
