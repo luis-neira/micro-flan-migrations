@@ -8,7 +8,7 @@
  * This file is in JSON5 format, in VSCode you can use "JSON with comments" as
  * the file format.
  */
-{
+module.exports = {
   /*
    * connectionString: this tells Graphile Migrate where to find the database
    * to run the migrations against.
@@ -16,7 +16,8 @@
    * RECOMMENDATION: use `DATABASE_URL` envvar instead.
    */
   // "connectionString": "postgres://appuser:apppassword@host:5432/appdb",
-  "connectionString": "postgres://dbowner:password@db/myapp",
+  // "connectionString": "postgres://dbowner:password@db/myapp",
+  "connectionString": process.env.DATABASE_URL,
 
   /*
    * shadowConnectionString: like connectionString, but this is used for the
@@ -25,7 +26,8 @@
    * RECOMMENDATION: use `SHADOW_DATABASE_URL` envvar instead.
    */
   // "shadowConnectionString": "postgres://appuser:apppassword@host:5432/appdb_shadow",
-  "shadowConnectionString": "postgres://dbowner:password@db/myapp_shadow",
+  // "shadowConnectionString": "postgres://dbowner:password@db/myapp_shadow",
+  "shadowConnectionString": process.env.SHADOW_DATABASE_URL,
 
   /*
    * rootConnectionString: like connectionString, but this is used for
@@ -34,7 +36,8 @@
    *
    * RECOMMENDATION: use `ROOT_DATABASE_URL` envvar instead.
    */
-  "rootConnectionString": "postgres://postgres:password@db/postgres",
+  // "rootConnectionString": "postgres://postgres:password@db/postgres",
+  "rootConnectionString": process.env.ROOT_DATABASE_URL,
 
   /*
    * pgSettings: key-value settings to be automatically loaded into PostgreSQL
