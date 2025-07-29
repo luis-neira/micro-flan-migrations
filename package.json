@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "gm": "graphile-migrate"
+    "gm": "graphile-migrate",
+    "init": "./init_db.sh && graphile-migrate migrate"
   },
   "keywords": [],
   "author": "Luis Neira",
