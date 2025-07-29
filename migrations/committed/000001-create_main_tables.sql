@@ -1,5 +1,6 @@
 --! Previous: -
 --! Hash: sha1:21962fa3bd295e4cd03998aa2126321615c27d78
+--! Message: create_main_tables
 
 DROP TABLE IF EXISTS tenants;
 DROP TABLE IF EXISTS rentals;

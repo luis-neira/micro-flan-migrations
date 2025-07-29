@@ -1,5 +1,6 @@
 --! Previous: sha1:21962fa3bd295e4cd03998aa2126321615c27d78
 --! Hash: sha1:695da430dd64abb0761b3d0833b1d496025a92f7
+--! Message: seed_main_tables
 
 INSERT INTO
     rentals (
