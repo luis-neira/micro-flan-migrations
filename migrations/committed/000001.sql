@@ -1,12 +1,12 @@
 --! Previous: -
---! Hash: sha1:1d34c97d2e222c6ab6f269ed9651aea0de5a5bca
+--! Hash: sha1:21962fa3bd295e4cd03998aa2126321615c27d78
 
 DROP TABLE IF EXISTS tenants;
 DROP TABLE IF EXISTS rentals;
 
 CREATE TABLE rentals (
     id SERIAL PRIMARY KEY,
-    title VARCHAR(255),
+    title VARCHAR(255) UNIQUE,
     location VARCHAR(255),
     price INTEGER,
     bedrooms INTEGER,
@@ -20,7 +20,7 @@ CREATE TABLE tenants (
     id SERIAL PRIMARY KEY,
     firstname VARCHAR(255),
     lastname VARCHAR(255),
-    email VARCHAR(255),
+    email VARCHAR(255) UNIQUE,
     password VARCHAR(255),
     age INTEGER,
     rental_id INTEGER REFERENCES rentals(id) ON DELETE CASCADE
