@@ -11,16 +11,19 @@ until pg_isready -h db -p 5432 -U postgres > /dev/null 2>&1; do
 done
 echo "PostgreSQL is ready!"
 
-echo "Creating user 'dbowner'..."
-createuser -h db -p 5432 -U postgres dbowner
+echo "Creating user 'dbowner' if it doesn't exist..."
+psql -h db -p 5432 -U postgres -d postgres -tc "SELECT 1 FROM pg_roles WHERE rolname='dbowner'" | grep -q 1 \
+  || createuser -h db -p 5432 -U postgres dbowner
 
 echo "Setting password for 'dbowner'..."
 psql -h db -p 5432 -U postgres -d postgres -c "ALTER USER dbowner WITH PASSWORD 'password';"
 
-echo "Creating database 'myapp'..."
-createdb -h db -p 5432 -U postgres --owner=dbowner myapp
+echo "Creating database 'myapp' if it doesn't exist..."
+psql -h db -p 5432 -U postgres -d postgres -tc "SELECT 1 FROM pg_database WHERE datname='myapp'" | grep -q 1 \
+  || createdb -h db -p 5432 -U postgres --owner=dbowner myapp
 
-echo "Creating database 'myapp_shadow'..."
-createdb -h db -p 5432 -U postgres --owner=dbowner myapp_shadow
+echo "Creating database 'myapp_shadow' if it doesn't exist..."
+psql -h db -p 5432 -U postgres -d postgres -tc "SELECT 1 FROM pg_database WHERE datname='myapp_shadow'" | grep -q 1 \
+  || createdb -h db -p 5432 -U postgres --owner=dbowner myapp_shadow
 
 echo "Done!"
